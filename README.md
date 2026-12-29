@@ -1,23 +1,35 @@
 # BrowseFun MCP
 
-[BrowseFun](https://browsefun.com/) 的游戏发现 Skill 和远程 MCP 接入指南。支持用英语、日语和西班牙语查询游戏。
+Use the [browsefun-discover skill](SKILL.md) to find browser games, search by title, and look up game details on [BrowseFun](https://browsefun.com/). Game listings are available in English, Japanese, and Spanish.
 
-**当前状态**　GitHub 已提供 [browsefun-discover](SKILL.md) 的指令文件。远程 MCP 尚未开放，下载 Skill 后仍需等待服务启用和客户端授权。当前可直接浏览[游戏目录](https://browsefun.com/games)。
+**Availability** — You can download the skill now. The remote MCP service is not yet open for public use. Until it opens, you can [browse the game catalog](https://browsefun.com/games) directly.
 
-## 安装 Skill
+## Install the skill
 
-下载本仓库的 ZIP 并解压。在支持本地 Skill 的客户端中创建名为 `browsefun-discover` 的目录，将根目录的 `SKILL.md` 放入该目录。文件只包含工具使用指令，服务运行在 BrowseFun。
+1. Download the [repository ZIP](https://github.com/BrowseFun/browsefun-mcp/archive/refs/heads/main.zip) and extract it.
+2. Create a folder named `browsefun-discover` in your client's local skills directory.
+3. Copy [SKILL.md](SKILL.md) into that folder. The resulting path should end in `browsefun-discover/SKILL.md`.
 
-## 连接远程服务
+The skill provides instructions for your client. BrowseFun hosts the MCP server, so you also need an authorized connection to run the tools.
 
-服务开放后，在支持 Streamable HTTP 和 OAuth 的已注册客户端中添加 `https://browsefun.com/mcp`。通过客户端的登录流程进入 BrowseFun，只授予 `games:read` 权限。请在浏览器授权页完成登录，勿在聊天中提供密码、验证码或令牌。
+## Connect when the service opens
 
-| 工具 | 示例请求 |
+1. In a registered MCP client that supports Streamable HTTP and OAuth, add `https://browsefun.com/mcp` as a remote server.
+2. Start the client's account linking flow and sign in to BrowseFun in your browser.
+3. Grant only `games:read`. Keep passwords, verification codes, and tokens out of chat.
+
+The tools provide read-only access. Anonymous requests and game submissions through MCP are disabled.
+
+## Try a request
+
+| Tool | Example prompt |
 | --- | --- |
-| `discover_games` | 推荐五款益智游戏，附上 BrowseFun 详情链接。 |
-| `search_games` | 搜索标题中含有 drift 的游戏。 |
-| `get_game` | 根据上一条结果的 slug 查询游戏详情。 |
+| `discover_games` | Recommend five puzzle games and link to each BrowseFun listing. |
+| `search_games` | Find games with "drift" in the title. |
+| `get_game` | Use the slug from the first search result to show me the game details. |
 
-本次仅支持授权后的只读查询。匿名调用和 MCP 投稿均关闭。
+## Troubleshooting
 
-遇到 401 时通过客户端重新授权。遇到 429 时按 `Retry-After` 等待。遇到 503 时暂停调用，稍后再查看服务状态。
+- **401 Unauthorized** — Reconnect through your client and authorize BrowseFun again.
+- **429 Too Many Requests** — Wait for the period specified by the `Retry-After` header.
+- **503 Service Unavailable** — Pause requests and check service availability later.
